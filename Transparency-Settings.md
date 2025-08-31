@@ -1,241 +1,241 @@
-# Transparency Settings
+# 透明化設定
 
-BrowserChooser3 features advanced transparency and visual customization options that allow you to create a modern, personalized interface.
+BrowserChooser3は、モダンでパーソナライズされたインターフェースを作成できる高度な透明化と視覚的カスタマイズオプションを提供します。
 
-## 🎨 Overview
+## 🎨 概要
 
-The transparency system in BrowserChooser3 provides:
-- **Window Transparency**: Adjustable opacity for the entire window
-- **Transparency Key**: Color-based transparency for specific areas
-- **Rounded Corners**: Modern rounded corner effects
-- **Title Bar Control**: Option to hide the title bar
-- **Background Customization**: Custom background colors
+BrowserChooser3の透明化システムは以下を提供します：
+- **ウィンドウ透明化**: ウィンドウ全体の透明度調整
+- **透明化キー**: 特定領域の色ベース透明化
+- **角の丸み**: モダンな角丸効果
+- **タイトルバー制御**: タイトルバーの非表示オプション
+- **背景カスタマイズ**: カスタム背景色
 
-## ⚙️ Configuration
+## ⚙️ 設定
 
-### Accessing Transparency Settings
-1. Launch BrowserChooser3
-2. Press `O` to open the Options dialog
-3. Navigate to the **Display** tab
-4. Scroll down to the **Transparency Settings** section
+### 透明化設定へのアクセス
+1. BrowserChooser3を起動
+2. `O`キーを押してオプションダイアログを開く
+3. **Display**タブに移動
+4. **Transparency Settings**セクションまでスクロール
 
-### Setting Options
+### 設定オプション
 
-#### Enable Transparency
-- **Checkbox**: Enable/disable transparency effects
-- **Default**: Enabled
-- **Effect**: When enabled, applies transparency settings to the main window
+#### 透明化を有効化
+- **チェックボックス**: 透明化効果の有効/無効
+- **デフォルト**: 有効
+- **効果**: 有効にすると、メインウィンドウに透明化設定が適用される
 
-#### Transparency Color
-- **Control**: Color picker (PictureBox)
-- **Default**: Magenta (`#FF00FF`)
-- **Usage**: This color becomes transparent in the window
-- **Tip**: Choose a color that doesn't appear in your content
+#### 透明化色
+- **コントロール**: カラーピッカー（PictureBox）
+- **デフォルト**: マゼンタ（`#FF00FF`）
+- **使用方法**: この色がウィンドウ内で透明になる
+- **ヒント**: コンテンツに含まれない色を選択
 
-#### Opacity
-- **Control**: NumericUpDown (0.01 - 1.00)
-- **Default**: 0.9 (90% opacity)
-- **Range**: 0.01 (nearly transparent) to 1.00 (fully opaque)
-- **Precision**: Two decimal places
+#### 不透明度
+- **コントロール**: NumericUpDown（0.01 - 1.00）
+- **デフォルト**: 0.9（90%の不透明度）
+- **範囲**: 0.01（ほぼ透明）から1.00（完全に不透明）
+- **精度**: 小数点以下2桁
 
-#### Hide Title Bar
-- **Checkbox**: Show/hide the window title bar
-- **Default**: Enabled (hidden)
-- **Effect**: Removes the title bar for a cleaner look
-- **Note**: When hidden, you can still resize the window by dragging edges
+#### タイトルバーを非表示
+- **チェックボックス**: ウィンドウタイトルバーの表示/非表示
+- **デフォルト**: 有効（非表示）
+- **効果**: よりクリーンな外観のためにタイトルバーを削除
+- **注意**: 非表示でも、エッジをドラッグしてウィンドウサイズを変更可能
 
-#### Rounded Corners Radius
-- **Control**: NumericUpDown (0 - 50)
-- **Default**: 0 (disabled)
-- **Range**: 0 (square corners) to 50 (very rounded)
-- **Effect**: Creates rounded corners on the window
+#### 角の丸み半径
+- **コントロール**: NumericUpDown（0 - 50）
+- **デフォルト**: 0（無効）
+- **範囲**: 0（角丸なし）から50（非常に丸い）
+- **効果**: ウィンドウに角丸を作成
 
-## 🎯 Usage Examples
+## 🎯 使用例
 
-### Modern Glass Effect
+### モダングラス効果
 ```
-Enable Transparency: ✓
-Transparency Color: Magenta
-Opacity: 0.8
-Hide Title Bar: ✓
-Rounded Corners Radius: 15
-```
-
-### Subtle Transparency
-```
-Enable Transparency: ✓
-Transparency Color: Magenta
-Opacity: 0.95
-Hide Title Bar: ✗
-Rounded Corners Radius: 5
+透明化を有効化: ✓
+透明化色: マゼンタ
+不透明度: 0.8
+タイトルバーを非表示: ✓
+角の丸み半径: 15
 ```
 
-### No Transparency (Classic Look)
+### 控えめな透明化
 ```
-Enable Transparency: ✗
-Hide Title Bar: ✗
-Rounded Corners Radius: 0
+透明化を有効化: ✓
+透明化色: マゼンタ
+不透明度: 0.95
+タイトルバーを非表示: ✗
+角の丸み半径: 5
 ```
 
-## 🔧 Technical Details
+### 透明化なし（クラシックな外観）
+```
+透明化を有効化: ✗
+タイトルバーを非表示: ✗
+角の丸み半径: 0
+```
 
-### How Transparency Works
+## 🔧 技術詳細
 
-#### Window Transparency
-- Uses Windows API `SetLayeredWindowAttributes`
-- Applies to the entire window
-- Affects all content including controls
+### 透明化の仕組み
 
-#### Color Key Transparency
-- Uses `TransparencyKey` property
-- Makes specific colors completely transparent
-- Useful for creating "cut-out" effects
+#### ウィンドウ透明化
+- Windows API `SetLayeredWindowAttributes`を使用
+- ウィンドウ全体に適用
+- コントロールを含むすべてのコンテンツに影響
 
-#### Rounded Corners
-- Uses `GraphicsPath` and `Region` classes
-- Creates smooth rounded rectangles
-- Automatically adjusts on window resize
+#### 色キー透明化
+- `TransparencyKey`プロパティを使用
+- 特定の色を完全に透明にする
+- 「切り抜き」効果の作成に有用
 
-### Performance Considerations
+#### 角の丸み
+- `GraphicsPath`と`Region`クラスを使用
+- 滑らかな角丸矩形を作成
+- ウィンドウサイズ変更時に自動調整
 
-#### Hardware Acceleration
-- Transparency effects use hardware acceleration when available
-- Performance may vary based on graphics card
-- Older systems may experience reduced performance
+### パフォーマンス考慮事項
 
-#### Memory Usage
-- Transparency effects require additional memory
-- Rounded corners use more resources than square corners
-- Consider disabling on low-memory systems
+#### ハードウェアアクセラレーション
+- 透明化効果は利用可能な場合ハードウェアアクセラレーションを使用
+- グラフィックカードによってパフォーマンスが異なる場合がある
+- 古いシステムではパフォーマンスが低下する可能性
 
-## 🎨 Visual Effects
+#### メモリ使用量
+- 透明化効果には追加メモリが必要
+- 角丸は角丸なしよりも多くのリソースを使用
+- 低メモリシステムでは無効化を検討
 
-### Transparency Combinations
+## 🎨 視覚効果
 
-#### High Transparency (0.1 - 0.3)
-- **Use Case**: Subtle overlay effects
-- **Best For**: Background applications
-- **Considerations**: May be hard to read
+### 透明化の組み合わせ
 
-#### Medium Transparency (0.4 - 0.7)
-- **Use Case**: Balanced visibility and transparency
-- **Best For**: General use
-- **Considerations**: Good readability with transparency
+#### 高透明化（0.1 - 0.3）
+- **使用例**: 控えめなオーバーレイ効果
+- **最適**: バックグラウンドアプリケーション
+- **考慮事項**: 読みにくい場合がある
 
-#### Low Transparency (0.8 - 0.95)
-- **Use Case**: Subtle transparency effect
-- **Best For**: Professional appearance
-- **Considerations**: Minimal transparency impact
+#### 中程度の透明化（0.4 - 0.7）
+- **使用例**: 視認性と透明化のバランス
+- **最適**: 一般的な使用
+- **考慮事項**: 透明化を保ちながら良好な可読性
 
-### Rounded Corner Effects
+#### 低透明化（0.8 - 0.95）
+- **使用例**: 控えめな透明化効果
+- **最適**: プロフェッショナルな外観
+- **考慮事項**: 最小限の透明化影響
 
-#### Small Radius (1 - 10)
-- **Appearance**: Subtle rounding
-- **Use Case**: Modern but conservative look
-- **Performance**: Minimal impact
+### 角丸効果
 
-#### Medium Radius (11 - 25)
-- **Appearance**: Noticeable rounding
-- **Use Case**: Modern, friendly appearance
-- **Performance**: Moderate impact
+#### 小半径（1 - 10）
+- **外観**: 控えめな角丸
+- **使用例**: モダンだが控えめな外観
+- **パフォーマンス**: 最小限の影響
 
-#### Large Radius (26 - 50)
-- **Appearance**: Very rounded, pill-like
-- **Use Case**: Playful, modern design
-- **Performance**: Higher impact
+#### 中半径（11 - 25）
+- **外観**: 目立つ角丸
+- **使用例**: モダンで親しみやすい外観
+- **パフォーマンス**: 中程度の影響
 
-## 🚨 Troubleshooting
+#### 大半径（26 - 50）
+- **外観**: 非常に丸い、ピル状
+- **使用例**: 遊び心のあるモダンデザイン
+- **パフォーマンス**: より高い影響
 
-### Common Issues
+## 🚨 トラブルシューティング
 
-#### Transparency Not Working
-**Symptoms**: Window appears opaque despite settings
-**Solutions**:
-1. Check Windows transparency effects are enabled
-2. Update graphics drivers
-3. Verify .NET 8.0 is installed
-4. Try different transparency colors
+### よくある問題
 
-#### Performance Issues
-**Symptoms**: Slow rendering or high CPU usage
-**Solutions**:
-1. Reduce opacity value
-2. Decrease rounded corner radius
-3. Disable transparency temporarily
-4. Check for graphics driver updates
+#### 透明化が動作しない
+**症状**: 設定に関係なくウィンドウが不透明に見える
+**解決策**:
+1. Windows透明化効果が有効かチェック
+2. グラフィックドライバーを更新
+3. .NET 8.0がインストールされているか確認
+4. 異なる透明化色を試す
 
-#### Rounded Corners Not Smooth
-**Symptoms**: Jagged or pixelated corners
-**Solutions**:
-1. Enable hardware acceleration
-2. Update graphics drivers
-3. Reduce corner radius
-4. Check Windows DPI settings
+#### パフォーマンス問題
+**症状**: レンダリングが遅い、またはCPU使用率が高い
+**解決策**:
+1. 不透明度値を下げる
+2. 角丸半径を減らす
+3. 一時的に透明化を無効化
+4. グラフィックドライバーの更新をチェック
 
-#### Title Bar Issues
-**Symptoms**: Can't resize or move window
-**Solutions**:
-1. Enable title bar temporarily
-2. Use window edges for resizing
-3. Check window state settings
+#### 角丸が滑らかでない
+**症状**: ギザギザまたはピクセル化された角
+**解決策**:
+1. ハードウェアアクセラレーションを有効化
+2. グラフィックドライバーを更新
+3. 角丸半径を減らす
+4. Windows DPI設定をチェック
 
-### Advanced Troubleshooting
+#### タイトルバーの問題
+**症状**: ウィンドウのサイズ変更や移動ができない
+**解決策**:
+1. 一時的にタイトルバーを有効化
+2. ウィンドウエッジを使用してサイズ変更
+3. ウィンドウ状態設定をチェック
 
-#### Enable Debug Logging
+### 高度なトラブルシューティング
+
+#### デバッグログを有効化
 ```bash
 BrowserChooser3.exe --log
 ```
 
-Check the log file for transparency-related errors:
+透明化関連のエラーについてログファイルをチェック：
 - `MainForm.ApplyTransparencySettings`
 - `MainForm.ApplyRoundedCorners`
 - `CreateRoundedRectangleRegion`
 
-#### Registry Settings
-If transparency still doesn't work, check Windows registry:
+#### レジストリ設定
+透明化がまだ動作しない場合、Windowsレジストリをチェック：
 ```
 HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM
 EnableAeroPeek = 1
 ```
 
-## 💡 Tips and Best Practices
+## 💡 ヒントとベストプラクティス
 
-### Color Selection
-- **Avoid common colors**: Don't use colors that appear in your content
-- **Test thoroughly**: Try different transparency colors
-- **Consider contrast**: Ensure text remains readable
+### 色選択
+- **一般的な色を避ける**: コンテンツに含まれる色を使用しない
+- **十分にテスト**: 異なる透明化色を試す
+- **コントラストを考慮**: テキストが読みやすさを保つことを確認
 
-### Performance Optimization
-- **Start conservative**: Begin with higher opacity values
-- **Test on target systems**: Verify performance on slower machines
-- **Monitor resources**: Watch CPU and memory usage
+### パフォーマンス最適化
+- **控えめに開始**: より高い不透明度値から開始
+- **ターゲットシステムでテスト**: 遅いマシンでのパフォーマンスを確認
+- **リソースを監視**: CPUとメモリ使用量を監視
 
-### Accessibility
-- **Maintain readability**: Ensure sufficient contrast
-- **Test with users**: Get feedback from actual users
-- **Provide alternatives**: Allow disabling transparency
+### アクセシビリティ
+- **可読性を維持**: 十分なコントラストを確保
+- **ユーザーでテスト**: 実際のユーザーからフィードバックを得る
+- **代替手段を提供**: 透明化の無効化を許可
 
-### Design Guidelines
-- **Consistency**: Use similar settings across applications
-- **Purpose**: Transparency should enhance, not hinder usability
-- **Context**: Consider the desktop environment
+### デザインガイドライン
+- **一貫性**: アプリケーション間で同様の設定を使用
+- **目的**: 透明化は使いやすさを向上させるべきで、妨げるべきではない
+- **コンテキスト**: デスクトップ環境を考慮
 
-## 🔄 Migration from Browser Chooser 2
+## 🔄 Browser Chooser 2からの移行
 
-BrowserChooser3's transparency system is completely new and doesn't migrate settings from Browser Chooser 2. You'll need to:
+BrowserChooser3の透明化システムは完全に新しく、Browser Chooser 2からの設定移行はありません。以下が必要です：
 
-1. **Configure manually**: Set up transparency settings in BrowserChooser3
-2. **Test thoroughly**: Verify the new system works as expected
-3. **Adjust as needed**: Fine-tune settings for your preferences
+1. **手動で設定**: BrowserChooser3で透明化設定を設定
+2. **十分にテスト**: 新しいシステムが期待通りに動作することを確認
+3. **必要に応じて調整**: 好みに合わせて設定を微調整
 
-## 📚 Related Topics
+## 📚 関連トピック
 
-- [Configuration Guide](Configuration-Guide)
-- [Accessibility Features](Accessibility-Features)
-- [Troubleshooting](Troubleshooting)
-- [Customization](Customization)
+- [設定ガイド](Configuration-Guide)
+- [アクセシビリティ機能](Accessibility-Features)
+- [トラブルシューティング](Troubleshooting)
+- [カスタマイズ](Customization)
 
 ---
 
-*For more information about other display settings, see the [Configuration Guide](Configuration-Guide).*
+*他の表示設定の詳細については、[設定ガイド](Configuration-Guide)をご覧ください。*
 
