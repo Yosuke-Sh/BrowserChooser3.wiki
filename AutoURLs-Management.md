@@ -28,7 +28,7 @@ AutoURLsは、特定のURLパターンにマッチした場合に、指定され
 3. 以下の情報を入力：
 
 #### 必須項目
-- **URL Pattern**: URLパターン（例：`@https://www.google.com/*`）
+- **URL Pattern**: URLパターン（例：`https://www.google.com/*`）
 - **Browser**: 使用するブラウザを選択
 
 #### オプション項目
@@ -39,19 +39,19 @@ AutoURLsは、特定のURLパターンにマッチした場合に、指定され
 
 #### 基本形式
 ```
-@URLパターン
+URLパターン
 ```
 
 #### ワイルドカードの使用
 - `*`: 任意の文字列にマッチ
-- `@https://www.google.com/*`: GoogleドメインのすべてのURLにマッチ
-- `@https://example.com/path/*`: 特定パス以下のすべてのURLにマッチ
+- `https://www.google.com/*`: GoogleドメインのすべてのURLにマッチ
+- `https://example.com/path/*`: 特定パス以下のすべてのURLにマッチ
 
 #### パターン例
 ```
-@https://www.google.com/*
-@https://github.com/*/issues
-@https://stackoverflow.com/questions/*
+https://www.google.com/*
+https://github.com/*/issues
+https://stackoverflow.com/questions/*
 ```
 
 ### 遅延時間の設定
@@ -111,7 +111,7 @@ AutoURLsは、特定のURLパターンにマッチした場合に、指定され
 
 ### Google検索の自動起動
 ```
-URL Pattern: @https://www.google.com/*
+URL Pattern: https://www.google.com/*
 Browser: Google Chrome
 Delay: 2
 Active: ✓
@@ -119,7 +119,7 @@ Active: ✓
 
 ### GitHub Issuesの自動起動
 ```
-URL Pattern: @https://github.com/*/issues
+URL Pattern: https://github.com/*/issues
 Browser: Microsoft Edge
 Delay: 0
 Active: ✓
@@ -127,7 +127,7 @@ Active: ✓
 
 ### 特定ドメインの即座起動
 ```
-URL Pattern: @https://example.com/*
+URL Pattern: https://example.com/*
 Browser: Firefox
 Delay: 0
 Active: ✓
@@ -142,7 +142,7 @@ A: 以下を確認してください：
 - URLパターンが正しく設定されているか
 - ブラウザが正しく選択されているか
 - Activeがチェックされているか
-- パターンに`@`プレフィックスが付いているか
+- パターンに``プレフィックスが付いているか
 
 **Q: 遅延起動が動作しません**
 A: 以下を確認してください：
